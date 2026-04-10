@@ -1,0 +1,39 @@
+<div class="card">
+  <div class="card-header">
+    <h2>Lista de Pacientes</h2>
+    <%= link_to "Nuevo Paciente", new_paciente_path, class: "btn" %>
+  </div>
+
+  <% if @pacientes.any? %>
+    <table>
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Email</th>
+          <th>Telefono</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @pacientes.each do |paciente| %>
+          <tr>
+            <td><%= paciente.nombre %></td>
+            <td><%= paciente.email %></td>
+            <td><%= paciente.telefono %></td>
+            <td class="actions">
+              <%= button_to "Ver", paciente_path(paciente), method: :get, class: "btn btn-small" %>
+              <%= button_to "Editar", edit_paciente_path(paciente), method: :get, class: "btn btn-small" %>
+              <%= button_to "Eliminar", paciente_path(paciente), method: :delete, data: { confirm: "Esta seguro?" }, class: "btn btn-small btn-danger" %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% else %>
+    <div class="empty-state">
+      <h3>No hay pacientes registrados</h3>
+      <p>Comienza agregando tu primer paciente</p>
+      <%= link_to "Nuevo Paciente", new_paciente_path, class: "btn mt-3" %>
+    </div>
+  <% end %>
+</div>

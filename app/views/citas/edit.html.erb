@@ -1,0 +1,46 @@
+<div class="form-container">
+  <h1 class="form-title">Editar Cita</h1>
+
+  <%= form_with model: @cita, url: cita_path(@cita), local: true do |form| %>
+    <% if @cita.errors.any? %>
+      <div class="errors">
+        <h2>Por favor corrige los siguientes errores:</h2>
+        <ul>
+          <% @cita.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div class="form-group">
+      <%= form.label :paciente_id, "Paciente" %>
+      <%= form.collection_select :paciente_id, @pacientes, :id, :nombre, prompt: "Seleccione un paciente" %>
+    </div>
+
+    <div class="form-group">
+      <%= form.label :fecha, "Fecha" %>
+      <%= form.date_field :fecha %>
+    </div>
+
+    <div class="form-group">
+      <%= form.label :hora, "Hora" %>
+      <%= form.time_field :hora, include_seconds: false %>
+    </div>
+
+    <div class="form-group">
+      <%= form.label :motivo, "Motivo de la Consulta" %>
+      <%= form.text_area :motivo, rows: 3 %>
+    </div>
+
+    <div class="form-group">
+      <%= form.label :estado, "Estado" %>
+      <%= form.select :estado, Cita.estados.keys.map { |e| [e.humanize, Cita.estados[e]] } %>
+    </div>
+
+    <div class="form-actions">
+      <%= form.submit "Actualizar Cita", class: "btn" %>
+      <%= button_to "Volver", citas_path, method: :get, class: "btn btn-secondary" %>
+    </div>
+  <% end %>
+</div>

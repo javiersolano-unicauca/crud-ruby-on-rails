@@ -1,0 +1,41 @@
+<div class="form-container">
+  <h1 class="form-title">Nuevo Paciente</h1>
+
+  <%= form_with model: @paciente, url: pacientes_path, local: true do |form| %>
+    <% if @paciente.errors.any? %>
+      <div class="errors">
+        <h2>Por favor corrige los siguientes errores:</h2>
+        <ul>
+          <% @paciente.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div class="form-group">
+      <%= form.label :nombre %>
+      <%= form.text_field :nombre, placeholder: "Ingresa el nombre completo" %>
+    </div>
+
+    <div class="form-group">
+      <%= form.label :email %>
+      <%= form.email_field :email, placeholder: "correo@ejemplo.com" %>
+    </div>
+
+    <div class="form-group">
+      <%= form.label :telefono %>
+      <%= form.text_field :telefono, placeholder: "Numero de telefono" %>
+    </div>
+
+    <div class="form-group">
+      <%= form.label :direccion %>
+      <%= form.text_area :direccion, placeholder: "Direccion completa", rows: 3 %>
+    </div>
+
+    <div class="form-actions">
+      <%= form.submit "Guardar Paciente", class: "btn" %>
+      <%= button_to "Volver", pacientes_path, method: :get, class: "btn btn-secondary" %>
+    </div>
+  <% end %>
+</div>

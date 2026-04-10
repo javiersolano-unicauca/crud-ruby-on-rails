@@ -1,0 +1,45 @@
+<div class="card">
+  <div class="card-header">
+    <h2>Lista de Citas</h2>
+    <%= link_to "Nueva Cita", new_cita_path, class: "btn" %>
+  </div>
+
+  <% if @citas.any? %>
+    <table>
+      <thead>
+        <tr>
+          <th>Fecha</th>
+          <th>Hora</th>
+          <th>Paciente</th>
+          <th>Estado</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @citas.each do |cita| %>
+          <tr>
+            <td><%= cita.fecha&.strftime("%d/%m/%Y") || cita.fecha %></td>
+            <td><%= cita.hora&.strftime("%H:%M") || cita.hora %></td>
+            <td><%= cita.paciente.nombre %></td>
+            <td>
+              <span class="status status-<%= cita.estado %>">
+                <%= cita.estado.to_s.humanize %>
+              </span>
+            </td>
+            <td class="actions">
+              <%= button_to "Ver", cita_path(cita), method: :get, class: "btn btn-small" %>
+              <%= button_to "Editar", edit_cita_path(cita), method: :get, class: "btn btn-small" %>
+              <%= button_to "Eliminar", cita_path(cita), method: :delete, data: { confirm: "Esta seguro?" }, class: "btn btn-small btn-danger" %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% else %>
+    <div class="empty-state">
+      <h3>No hay citas registradas</h3>
+      <p>Agenda tu primera cita</p>
+      <%= link_to "Nueva Cita", new_cita_path, class: "btn mt-3" %>
+    </div>
+  <% end %>
+</div>

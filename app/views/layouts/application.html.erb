@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Clinica Piedra Azul" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Clinica Piedra Azul">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <style>
+<%= File.read(Rails.root.join('app/assets/stylesheets/application.css')) %>
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>Clinica Piedra Azul</h1>
+        <p>Sistema de Gestion de Citas</p>
+      </div>
+
+      <nav class="nav">
+        <%= link_to "Pacientes", pacientes_path, class: controller_name == 'pacientes' ? 'active' : '' %>
+        <%= link_to "Citas", citas_path, class: controller_name == 'citas' ? 'active' : '' %>
+      </nav>
+
+      <% if notice %>
+        <div class="notice"><%= notice %></div>
+      <% end %>
+
+      <%= yield %>
+    </div>
+  </body>
+</html>

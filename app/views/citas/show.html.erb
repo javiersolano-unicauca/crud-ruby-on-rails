@@ -1,0 +1,35 @@
+<div class="detail-card">
+  <div class="card-header">
+    <h2>Detalles de la Cita</h2>
+    <div>
+      <%= button_to "Editar", edit_cita_path(@cita), method: :get, class: "btn" %>
+    </div>
+  </div>
+
+  <div class="detail-row">
+    <strong>Fecha:</strong>
+    <span><%= @cita.fecha&.strftime("%d/%m/%Y") || @cita.fecha %></span>
+  </div>
+  <div class="detail-row">
+    <strong>Hora:</strong>
+    <span><%= @cita.hora&.strftime("%H:%M") || @cita.hora %></span>
+  </div>
+  <div class="detail-row">
+    <strong>Paciente:</strong>
+    <span><%= @cita.paciente.nombre %></span>
+  </div>
+  <div class="detail-row">
+    <strong>Motivo:</strong>
+    <span><%= @cita.motivo %></span>
+  </div>
+  <div class="detail-row">
+    <strong>Estado:</strong>
+    <span>
+      <span class="status status-<%= @cita.estado %>">
+        <%= @cita.estado.to_s.humanize %>
+      </span>
+    </span>
+  </div>
+
+  <%= link_to "Volver", citas_path, class: "back-link" %>
+</div>

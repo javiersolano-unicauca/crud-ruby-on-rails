@@ -1,0 +1,27 @@
+<div class="detail-card">
+  <div class="card-header">
+    <h2>Detalles del Paciente</h2>
+    <div>
+      <%= button_to "Editar", edit_paciente_path(@paciente), method: :get, class: "btn" %>
+    </div>
+  </div>
+
+  <div class="detail-row">
+    <strong>Nombre:</strong>
+    <span><%= @paciente.nombre %></span>
+  </div>
+  <div class="detail-row">
+    <strong>Email:</strong>
+    <span><%= @paciente.email %></span>
+  </div>
+  <div class="detail-row">
+    <strong>Telefono:</strong>
+    <span><%= @paciente.telefono %></span>
+  </div>
+  <div class="detail-row">
+    <strong>Direccion:</strong>
+    <span><%= @paciente.direccion || 'No especificada' %></span>
+  </div>
+
+  <%= link_to "Volver", pacientes_path, class: "back-link" %>
+</div>

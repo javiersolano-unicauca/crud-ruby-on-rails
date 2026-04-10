@@ -1,0 +1,15 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  fecha: 2026-04-07 11:07:09
+  hora: MyString
+  motivo: MyText
+  estado: 1
+  paciente: one
+
+two:
+  fecha: 2026-04-07 11:07:09
+  hora: MyString
+  motivo: MyText
+  estado: 1
+  paciente: two
